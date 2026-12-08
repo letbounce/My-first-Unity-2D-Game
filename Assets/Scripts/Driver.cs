@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
 
 public class Driver : MonoBehaviour
 {
@@ -7,6 +8,13 @@ public class Driver : MonoBehaviour
     [SerializeField] float steerSpeed = 250f;
     [SerializeField] float boostSpeed = 10f;
     [SerializeField] float regularSpeed = 5f;
+
+    [SerializeField] TMP_Text boostText;
+
+    void Start()
+    {
+        boostText.gameObject.SetActive(false);
+    }
     
     bool isBoost;
 
@@ -15,13 +23,20 @@ public class Driver : MonoBehaviour
             if (collision.gameObject.CompareTag("Boost"))
             {
                 currentSpeed = boostSpeed;
+                boostText.gameObject.SetActive(true);
                 Destroy(collision.gameObject, 0.25f);
             }
         }
 
         void OnCollisionEnter2D(Collision2D collision)
         {
+                if (collision.collider.gameObject.CompareTag("WorldCollision"))
+                {
+                    currentSpeed = regularSpeed;
+                    boostText.gameObject.SetActive(false);
+                }
                 currentSpeed = regularSpeed;
+                boostText.gameObject.SetActive(false);
         }
 
     void Update()
